@@ -85,30 +85,57 @@ function init() {
         this.data = data;
 
         this.init = function () {
-            const parents = this.el.querySelectorAll('[data-parent]')
+            this.render();
 
-            parents.forEach(parent => {
-                const open = parent.querySelector('[data-open]')
+            this.el.addEventListener('click', (event) => {
+                const arrow = event.target.closest('[data-open]');
+                if (!arrow) return;
 
-                open.addEventListener('click', () => this.toggleItems(parent) )
-            })
-        }
+                const parent = arrow.closest('[data-parent]');
+                if (!parent) return;
+
+                this.toggleItems(parent);
+            });
+        };
 
         this.render = function () {
             this.el.insertAdjacentHTML('beforeend', this.renderParent(this.data))
         }
 
         this.renderParent = function (data) {
-            //проверка всех элементов на hasChildren
-            //если hasChildren, то запускаем renderParent
-            //если !hasChildren, то запускаем renderChildren
-            //возвращает рендер родительского элемента
+            let childrenHtml = '';
 
+            if (data.hasChildren && data.items && data.items.length > 0) {
+                childrenHtml = data.items
+                    .map(child => this.renderParent(child)) // рекурсия
+                    .join('');
+            }
+
+            return `
+                <div class="list-item list-item_open" data-parent>
+                    <div class="list-item__inner">
+                        <img class="list-item__arrow" src="img/chevron-down.png" alt="chevron-down" data-open>
+                        <img class="list-item__folder" src="img/folder.png" alt="folder">
+                        <span>${data.name}</span>
+                    </div>
+                    <div class="list-item__items">
+                        ${childrenHtml}
+                    </div>
+                </div>
+            `;
         }
 
         this.renderChildren = function (data) {
-            //вовзращает рендер элемента без вложенности
-        }
+            return `
+                <div class="list-item" data-parent>
+                    <div class="list-item__inner">
+                        <span class="list-item__arrow-placeholder"></span>
+                        <img class="list-item__folder" src="img/folder.png" alt="folder">
+                        <span>${data.name}</span>
+                    </div>
+                </div>
+            `;
+        };
 
         this.toggleItems = function (parent) {
             parent.classList.toggle('list-item_open')
