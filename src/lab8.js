@@ -75,23 +75,19 @@
 // console.log('Задание 4:', getSumOfTwo([2, 7, 11, 15], 9)); // [0, 1]
 
 // ======== Задание 5 ========
-function LongPref(mas) {
-    if (mas.length === 0) return "";
-    let pref = mas[0];
+// function LongSuff(mas) {
+//     if (mas.length === 0) return "";
+//     let suff = mas[0];
     
-    for (let i = 1; i < mas.length; i++) {
-        // Пока слово не заканчивается на pref, отрезаем первую букву
-        while (!mas[i].endsWith(pref)) {
-            pref = pref.substring(1); 
-            if (pref === "") return "";
-        }
-    }
-    return pref.length >= 2 ? pref : "";
-}
+//     for (let i = 1; i < mas.length; i++) {
+//         // Пока слово не заканчивается на pref, отрезаем первую букву
+//         while (!mas[i].endsWith(suff)) {
+//             suff = suff.substring(1); 
+//             if (suff === "") return "";
+//         }
+//     }
+//     return suff.length >= 2 ? suff : "";
+// }
 
-console.log('Задание 5:', LongPref(["цветок","поток","хлопок"])); // "ок"
-console.log('Задание 5:', LongPref(["собака","гоночная машина","машина"])); // ""
-
-// "цветок".lastIndexOf("ок")   // 4
-// "цветок".lastIndexOf("цвет") // 0
-// "цветок".lastIndexOf("xxx")  // -1
+// console.log('Задание 5:', LongSuff(["цветок","поток","хлопок"])); // "ок"
+// console.log('Задание 5:', LongSuff(["собака","гоночная машина","машина"])); // ""
