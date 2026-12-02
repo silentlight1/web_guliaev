@@ -1,20 +1,20 @@
 // ======== Задание 1 ========
-function pickPropArray(arr, prop){
-    return arr.map(obj => obj[prop]).filter(val => val !== undefined);
-}
+// function pickPropArray(arr, prop){
+//     return arr.map(obj => obj[prop]).filter(val => val !== undefined);
+// }
 
-const students = [
-   { name: 'Павел', age: 20 },
-   { name: 'Иван', age: 20 },
-   { name: 'Эдем', age: 20 },
-   { name: 'Денис', age: 20 },
-   { name: 'Виктория', age: 20 },
-   { age: 40 },
-];
+// const students = [
+//    { name: 'Павел', age: 20 },
+//    { name: 'Иван', age: 20 },
+//    { name: 'Эдем', age: 20 },
+//    { name: 'Денис', age: 20 },
+//    { name: 'Виктория', age: 20 },
+//    { age: 40 },
+// ];
 
-const result = pickPropArray(students, 'name');
+// const result = pickPropArray(students, 'name');
 
-console.log('Задание 1:', result); 
+// console.log('Задание 1:', result); 
 // [ 'Павел', 'Иван', 'Эдем', 'Денис', 'Виктория' ]
 
 // // ======== Задание 2 ========
@@ -54,23 +54,23 @@ console.log('Задание 1:', result);
 
 
 // // ======== Задание 4 ========
-// function twoSum(nums, target) {
+function getSumOfTwo(nums, target) {
 
-//     const map = new Map();
+    const map = new Map();
     
-//     for (let i = 0; i < nums.length; i++) {
-//         const duo = target - nums[i];
+    for (let i = 0; i < nums.length; i++) {
+        const duo = target - nums[i];
         
-//         if (map.has(duo)) {
-//             return [map.get(duo), i];
-//         }
+        if (map.has(duo)) {
+            return [map.get(duo), i];
+        }
         
-//         map.set(nums[i], i);
-//     }
-//     return [];
-// }
+        map.set(nums[i], i);
+    }
+    return [];
+}
 
-// console.log('Задание 4:', twoSum([2, 7, 11, 15], 9)); // [0, 1]
+console.log('Задание 4:', getSumOfTwo([2, 7, 11, 15], 9)); // [0, 1]
 
 // // ======== Задание 5 ========
 // function LongPref(mas) {
