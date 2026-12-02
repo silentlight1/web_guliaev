@@ -106,15 +106,17 @@ function init() {
             let childrenHtml = '';
 
             if (data.hasChildren && data.items && data.items.length > 0) {
-                childrenHtml = data.items
-                    .map(child => this.renderParent(child)) // рекурсия
-                    .join('');
+                childrenHtml = data.items.map(child => this.renderParent(child)).join('');
             }
 
             return `
                 <div class="list-item list-item_open" data-parent>
                     <div class="list-item__inner">
-                        <img class="list-item__arrow" src="img/chevron-down.png" alt="chevron-down" data-open>
+                        ${data.hasChildren
+                            ? '<img class="list-item__arrow" src="img/chevron-down.png" alt="chevron-down" data-open></img>'
+                            : '<img class="list-item__arrow" src="img/chevron-down.png" alt="chevron-down" style="visibility: hidden"></img>'
+                        }
+
                         <img class="list-item__folder" src="img/folder.png" alt="folder">
                         <span>${data.name}</span>
                     </div>
@@ -125,17 +127,17 @@ function init() {
             `;
         }
 
-        this.renderChildren = function (data) {
-            return `
-                <div class="list-item" data-parent>
-                    <div class="list-item__inner">
-                        <span class="list-item__arrow-placeholder"></span>
-                        <img class="list-item__folder" src="img/folder.png" alt="folder">
-                        <span>${data.name}</span>
-                    </div>
-                </div>
-            `;
-        };
+        // this.renderChildren = function (data) {
+        //     return `
+        //         <div class="list-item" data-parent>
+        //             <div class="list-item__inner">
+        //                 <span class="list-item__arrow-placeholder"></span>
+        //                 <img class="list-item__folder" src="img/folder.png" alt="folder">
+        //                 <span>${data.name}</span>
+        //             </div>
+        //         </div>
+        //     `;
+        // };
 
         this.toggleItems = function (parent) {
             parent.classList.toggle('list-item_open')
