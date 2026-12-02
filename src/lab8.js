@@ -1,23 +1,23 @@
 // ======== Задание 1 ========
-// function pickPropArray(arr, prop){
-//     return arr.map(obj => obj[prop]).filter(val => val !== undefined);
-// }
+function pickPropArray(arr, prop){
+    return arr.map(obj => obj[prop]).filter(val => val !== undefined);
+}
 
-// const students = [
-//    { name: 'Павел', age: 20 },
-//    { name: 'Иван', age: 20 },
-//    { name: 'Эдем', age: 20 },
-//    { name: 'Денис', age: 20 },
-//    { name: 'Виктория', age: 20 },
-//    { age: 40 },
-// ];
+const students = [
+   { name: 'Павел', age: 20 },
+   { name: 'Иван', age: 20 },
+   { name: 'Эдем', age: 20 },
+   { name: 'Денис', age: 20 },
+   { name: 'Виктория', age: 20 },
+   { age: 40 },
+];
 
-// const result = pickPropArray(students, 'name');
+const result = pickPropArray(students, 'name');
 
-// console.log('Задание 1:', result); 
-// // [ 'Павел', 'Иван', 'Эдем', 'Денис', 'Виктория' ]
+console.log('Задание 1:', result); 
+// [ 'Павел', 'Иван', 'Эдем', 'Денис', 'Виктория' ]
 
-// ======== Задание 2 ========
+// // ======== Задание 2 ========
 
 // function createCounter() {
 //     let count = 0;
@@ -35,7 +35,7 @@
 // counter2() // 1
 // counter2() // 2
 
-// ======== Задание 3 ========
+// // ======== Задание 3 ========
 // function spinWords(str) {
 //     return str.split(' ').map(word => {
 
@@ -53,7 +53,7 @@
 // console.log(result2) // This is a test
 
 
-// ======== Задание 4 ========
+// // ======== Задание 4 ========
 // function twoSum(nums, target) {
 
 //     const map = new Map();
@@ -72,20 +72,20 @@
 
 // console.log('Задание 4:', twoSum([2, 7, 11, 15], 9)); // [0, 1]
 
-// ======== Задание 5 ========
-function LongPref(mas) {
-    if (mas.length === 0) return "";
-    let pref = mas[0];
+// // ======== Задание 5 ========
+// function LongPref(mas) {
+//     if (mas.length === 0) return "";
+//     let pref = mas[0];
     
-    for (let i = 1; i < mas.length; i++) {
-        // Пока слово не заканчивается на суффикс, отрезаем первую букву
-        while (mas[i].lastIndexOf(pref) !== mas[i].length - pref.length || mas[i].lastIndexOf(pref) === -1) {
-            pref = pref.substring(1); 
-            if (pref === "") return "";
-        }
-    }
-    return pref.length >= 2 ? pref : "";
-}
+//     for (let i = 1; i < mas.length; i++) {
+//         // Пока слово не заканчивается на суффикс, отрезаем первую букву
+//         while (mas[i].lastIndexOf(pref) !== mas[i].length - pref.length || mas[i].lastIndexOf(pref) === -1) {
+//             pref = pref.substring(1); 
+//             if (pref === "") return "";
+//         }
+//     }
+//     return pref.length >= 2 ? pref : "";
+// }
 
-console.log('Задание 5:', LongPref(["цветок","поток","хлопок"])); // "ок"
-console.log('Задание 5:', LongPref(["собака","гоночная машина","машина"])); // ""
+// console.log('Задание 5:', LongPref(["цветок","поток","хлопок"])); // "ок"
+// console.log('Задание 5:', LongPref(["собака","гоночная машина","машина"])); // ""
