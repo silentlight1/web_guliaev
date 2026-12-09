@@ -159,7 +159,7 @@ const map = {
       cell.className = "cell";
     }
     // Очищаем массив с занятыми ячейками, при отображении сейчас его соберем заново.
-    //this.usedCells = [];
+    this.usedCells = [];
     // Отображаем змейку.
     console.log(snakePointsArray);
     snakePointsArray.forEach((point, idx) => {
@@ -239,7 +239,19 @@ const snake = {
   /**
    * Двигает змейку на один шаг.
    */
-  makeStep() {},
+  makeStep() {
+    // получаем точку, куда должна переместиться голова
+    const nextHeadPoint = this.getNextStepHeadPoint();
+    
+    // добавляем новую голову в начало массива
+    this.body.unshift(nextHeadPoint);
+    
+    // удаляем последний элемент (хвост)
+    this.body.pop();
+    
+    // запоминаем направление, в котором мы только что сделали шаг
+    this.lastStepDirection = this.direction;
+  },
 
   /**
    * Добавляет в конец тела змейки копию последнего элемента змейки.
@@ -331,7 +343,9 @@ const food = {
    * @param {{x: int, y: int}} point Точка, для проверки соответствия точке еды.
    * @returns {boolean} true, если точки совпали, иначе false.
    */
-  isOnPoint(point) {},
+  isOnPoint(point) {
+    return this.x === point.x && this.y === point.y;
+  },
 };
 
 /**
@@ -557,7 +571,20 @@ const game = {
    * Отдает случайную не занятую точку на карте.
    * @return {{x: int, y: int}} Точку с координатами.
    */
-  getRandomFreeCoordinates() {},
+  getRandomFreeCoordinates() {
+    while (true) {
+        // генерим случайные X и Y в пределах поля
+        const x = Math.floor(Math.random() * this.config.getColsCount());
+        const y = Math.floor(Math.random() * this.config.getRowsCount());
+        const point = { x, y };
+        
+        // если точка не занята змейкой, возвращаем её
+        if (!this.snake.isOnPoint(point)) {
+            return point;
+        }
+        // если занята, цикл повторяется пока не найдем свободную
+    }
+  },
 
   /**
    * Обработчик события нажатия на кнопку playButton.
@@ -625,19 +652,45 @@ const game = {
    * @param {string} direction Направление, которое проверяем.
    * @returns {boolean} true, если направление можно назначить змейке, иначе false.
    */
-  canSetDirection(direction) {},
+  canSetDirection(direction) {
+    if (!direction) return false;
+    
+    const lastStepDirection = this.snake.getLastStepDirection();
+    
+    // Запрещаем разворот на 180 градусов
+    if (lastStepDirection === 'up' && direction === 'down') return false;
+    if (lastStepDirection === 'down' && direction === 'up') return false;
+    if (lastStepDirection === 'left' && direction === 'right') return false;
+    if (lastStepDirection === 'right' && direction === 'left') return false;
+    
+    // В остальных случаях направление разрешено
+    return true;
+  },
 
   /**
    * Проверяем произошла ли победа, судим по очкам игрока (длине змейки).
    * @returns {boolean} true, если игрок выиграл игру, иначе false.
    */
-  isGameWon() {},
+  isGameWon() {
+    return this.snake.bodyLenght >= this.config.getWinFoodCount();
+  },
 
   /**
    * Проверяет возможен ли следующий шаг.
    * @returns {boolean} true если следующий шаг змейки возможен, false если шаг не может быть совершен.
    */
-  canMakeStep() {},
+  canMakeStep() {
+    const nextHeadPoint = this.snake.getNextStepHeadPoint();
+    const body = this.snake.getBody();
+    
+    // проверяем, не врезалась ли голова в тело.
+    // исключаем последний элемент (хвост), так как он уйдет на этом шаге.
+    const bodyWithoutTail = body.slice(0, -1);
+    
+    return !bodyWithoutTail.some(
+        point => point.x === nextHeadPoint.x && point.y === nextHeadPoint.y
+    );
+  },
 };
 
 // При загрузке страницы инициализируем игру.
